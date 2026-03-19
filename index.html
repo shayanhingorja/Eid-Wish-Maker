@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Post Generator | Shayan Hingorja</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fdf2f8;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .input-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 40px;
+            border-top: 6px solid #d4af37;
+            text-align: center;
+        }
+
+        /* Trending Heading Style */
+        .trending-title {
+            font-family: 'Cinzel', serif;
+            color: #880e4f;
+            font-size: 28px;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .sub-title {
+            color: #ad1457;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* Branding Section */
+        .developer-credit {
+            font-size: 13px;
+            color: #d4af37;
+            margin-bottom: 25px;
+            font-weight: bold;
+            display: block;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .input-box { margin-bottom: 15px; text-align: left; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; color: #ad1457; }
+        input, select { width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 12px; font-size: 16px; outline: none; }
+        
+        .gen-btn {
+            width: 100%; padding: 15px; background: #d4af37; color: white; border: none;
+            border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .gen-btn:hover { background: #b8962e; transform: scale(1.02); }
+
+        #framesContainer {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            padding: 20px;
+        }
+
+        .card-wrapper { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+
+        .frame {
+            width: 360px;
+            height: 480px;
+            background: white;
+            padding: 40px 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+        }
+
+        .sparkle-star {
+            position: absolute;
+            font-size: 20px;
+            color: #ffd700;
+            animation: starTwinkle 2s infinite;
+            z-index: 1;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .text-line { font-size: 14px; color: #daa520; margin-bottom: 20px; letter-spacing: 5px; z-index: 2; }
+        .msg-text { font-size: 17px; line-height: 1.7; color: #333; z-index: 2; flex-grow: 1; display: flex; align-items: center; }
+        .regards { font-family: 'Dancing Script'; font-size: 28px; color: #880e4f; z-index: 2; font-weight: bold; margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 10px; width: 100%; }
+
+        .f1 { border: 15px solid #d4af37; background: #fffdf5; }
+        .f2 { border: 12px solid #f48fb1; border-radius: 40px; background: #fff5f8; border-style: dotted; }
+        .f3 { background: #001f3f; color: white; border: 10px solid #c0c0c0; }
+        .f3 .msg-text { color: #e0e0e0; } .f3 .regards { color: #c0c0c0; }
+        .f4 { border: 15px solid #26a69a; background: #f2fdfb; border-radius: 10px; }
+        .f5 { border: 10px solid transparent; border-image: linear-gradient(45deg, #f093fb, #f5576c) 1; }
+
+        .btn-group { display: flex; gap: 10px; width: 100%; max-width: 360px; }
+        .action-btn { flex: 1; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; color: white; font-size: 14px; }
+        .dl-btn { background: #333; }
+        .wa-btn { background: #25D366; }
+    </style>
+</head>
+<body>
+
+<div class="input-card">
+    <h1 class="trending-title">🌙✨Eid Wish Maker</h1>
+    <span class="sub-title">Generate Eid Greetings in Seconds</span>
+    
+    <!-- Branding Added Here -->
+    <span class="developer-credit">Created with ❤️ by Shayan Hingorja</span>
+
+    <div class="input-box">
+        <label>Full Name:</label>
+        <input type="text" id="userName" placeholder="Type your name here...">
+    </div>
+    <div class="input-box">
+        <label>Choose Style/Language:</label>
+        <select id="langChoice">
+            <option value="" disabled selected>Choose Language</option>
+            <option value="english">English</option>
+            <option value="urdu">Roman Urdu</option>
+        </select>
+    </div>
+    <button class="gen-btn" onclick="generateCards()">Create Magic Styles 🌙✨</button>
+</div>
+
+<div id="framesContainer"></div>
+
+<script>
+    function generateCards() {
+        const name = document.getElementById('userName').value;
+        const lang = document.getElementById('langChoice').value;
+        const container = document.getElementById('framesContainer');
+
+        if(!name.trim()) return alert("Please enter your name!");
+
+        const texts = {
+            english: "On this blessed occasion of Eid-ul-Fitr, I pray that you stay happy forever. Celebrate with your family, as Eid is the true essence of happiness. Stay joyful yourself and become a reason for others to smile too. May the light of this Eid brighten every corner of your life and bring you endless peace. Have a wonderful and blessed Eid! 🌙✨💖😊",
+            urdu: "Eid-ul-Fitr ke is mubarak mauqe par meri dua hai ke aap hamesha khush rahain. Apne ghar walon ke sath mil kar Eid ki khushiyan manaen, kyunke Eid naam hi muskurahaton ka hai. Aap khud bhi khush rahain aur dusron ki khushi aur muskurahat ka zarya banain. Allah kare ye Eid aapki zindagi mein nayi umeed aur dheron sukoon lekar aaye. Eid Mubarak! 🌙✨💖😊"
+        };
+
+        const finalMsg = texts[lang];
+        container.innerHTML = '';
+        container.style.display = 'grid';
+
+        const styles = ['f1', 'f2', 'f3', 'f4', 'f5'];
+
+        styles.forEach((styleClass, index) => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'card-wrapper';
+            const cardId = `card-${index}`;
+            
+            wrapper.innerHTML = `
+                <div class="frame ${styleClass}" id="${cardId}">
+                    <span class="sparkle-star" style="top:20px; left:20px;">✦</span>
+                    <span class="sparkle-star" style="bottom:20px; right:20px; animation-delay:1s;">✦</span>
+                    
+                    <div class="text-line">✦ ✦ ✦ ✦ ✦</div>
+                    <div class="msg-text">${finalMsg}</div>
+                    <div class="regards">Regards: ${name}</div>
+                </div>
+                <div class="btn-group">
+                    <button class="action-btn dl-btn" onclick="downloadCard('${cardId}')">Save Image 📥</button>
+                    <button class="action-btn wa-btn" onclick="shareWA('${finalMsg}', '${name}')">WhatsApp 📱</button>
+                </div>
+            `;
+            container.appendChild(wrapper);
+        });
+
+        window.scrollTo({ top: container.offsetTop - 20, behavior: 'smooth' });
+    }
+
+    function downloadCard(id) {
+        const element = document.getElementById(id);
+        const stars = element.querySelectorAll('.sparkle-star');
+        stars.forEach(s => s.style.display = 'none');
+
+        html2canvas(element, { scale: 3 }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = `Eid-Card-by-Shayan-${id}.jpg`;
+            link.href = canvas.toDataURL("image/jpeg", 0.95);
+            link.click();
+            stars.forEach(s => s.style.display = 'block');
+        });
+    }
+
+    function shareWA(msg, name) {
+        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg + "\n\nRegards: " + name + "\n\nGenerated by Shayan Hingorja's AI Tool")}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
